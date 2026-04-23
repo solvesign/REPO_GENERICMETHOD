@@ -60,9 +60,12 @@ namespace REPO_GENERICMETHOD.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Categories");
                 });
@@ -115,6 +118,9 @@ namespace REPO_GENERICMETHOD.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("PlayerID");
+
+                    b.HasIndex("Player_Name")
+                        .IsUnique();
 
                     b.ToTable("PlayersRec");
                 });

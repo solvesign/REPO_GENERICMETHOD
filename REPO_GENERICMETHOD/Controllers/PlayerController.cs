@@ -28,10 +28,20 @@ namespace REPO_GENERICMETHOD.Controllers
         }
         [HttpPost]
         public async Task<IActionResult> ADD_PLayer(Player player)
-        {
-            var res = await _playerServices.AddPlayers(player);
+        {try
+            {
+                var res = await _playerServices.AddPlayers(player);
+                TempData["Success"] = "New record added sucesssfully";
+                return RedirectToAction("GetallPlayers");
 
-            return RedirectToAction("GetallPlayers");
+            }
+            catch(Exception ex)
+            {
+                TempData["error"] = "New record added failed";
+                
+                return RedirectToAction("GetallPlayers");
+            }
+            
         }
         [HttpGet]
 

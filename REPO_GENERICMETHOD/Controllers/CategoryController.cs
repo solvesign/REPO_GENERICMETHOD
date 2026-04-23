@@ -25,6 +25,46 @@ namespace REPO_GENERICMETHOD.Controllers
 
             return View(res);
         }
+
+        [HttpGet]
+        public async Task <JsonResult>  GetallCategory1()
+        {
+            JqueryDatatablePara para = new JqueryDatatablePara();
+
+            para.search = "Gri";
+            
+            para.sortcolumn = "Name";
+            para.sortorder = "asc";
+
+            var res = await _categoryServices.GetAllcategory();
+            if (!string.IsNullOrEmpty(para.search))
+            {
+                var result = res.Where(x => x.Name.ToLower().Contains(para.search.ToLower())
+            || x.Description.ToLower().Contains(para.search.ToLower())).ToList();
+
+
+            }
+            if (!string.IsNullOrEmpty(para.sortcolumn))
+            {
+                if (para.sortcolumn == "Name")
+                {
+                    var result1 = para.sortorder == "asc" ? res.OrderBy(x => x.Name).ToList()
+                    : res.OrderByDescending(x => x.Name).ToList();
+                }
+            }
+            else if(para.sortcolumn=="description")
+            {
+                var result2 = para.sortorder == "asc" ? res.OrderBy(x => x.Description).ToList()
+                    : res.OrderByDescending(x => x.Description).ToList();
+            }
+                return null;
+
+            
+
+           
+
+
+        }
         [HttpGet]
         public async Task<IActionResult> ADD_Category()
         {
@@ -35,10 +75,27 @@ namespace REPO_GENERICMETHOD.Controllers
         [HttpPost]
         public async Task<IActionResult> ADD_Category(Category category)
         {
-           
-            var res = await _categoryServices.Addcategory(category);
+            try
+            {
+                var res = await _categoryServices.Addcategory(category);
+                
+                TempData["Success"] = "Added successfully"; 
+                
+                return RedirectToAction("GetallCategory");
 
-            return RedirectToAction("GetallCategory");
+            }
+
+            catch 
+            (Exception ex) 
+            {
+                TempData["error"] = "Duplicate Name found";
+
+                return RedirectToAction("GetallCategory");
+
+
+            }
+           
+            
         }
         [HttpGet]
 
