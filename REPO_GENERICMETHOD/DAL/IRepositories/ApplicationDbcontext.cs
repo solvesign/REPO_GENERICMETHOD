@@ -11,14 +11,11 @@ namespace REPO_GENERICMETHOD.DAL.IRepositories
         
         
         }
-        public DbSet<Player> PlayersRec { get; set; }
-
-        public DbSet<Bignners> BignnersRec { get; set; }
         
-        public DbSet<Order> PlayerOrder { get; set; }
 
-        public DbSet<Product> Product { get; set; }
+        
         public DbSet<Category> Categories { get; set; }
+        public DbSet<Product> Product { get; set; }
     }
 
 }

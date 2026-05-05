@@ -6,25 +6,21 @@ namespace REPO_GENERICMETHOD.DAL.Repositories
     public class UnitofWork : IUnitofWork
     {
         
-        public IPlayerRepository _playerRepository { get; }
-        public IBignnersRepository _bignnersRepository { get; }
-
-        public IOrderRepository _orderRepository { get; }
+        
 
         public ICategoryRepository _categoryRepository { get; }
+        public IProductRepository _productRepository { get; }
 
         private readonly ApplicationDbcontext _Dbcontext;
-        public UnitofWork(ApplicationDbcontext dbcontext, IPlayerRepository playerRepository,IBignnersRepository bignnersRepository,
+        public UnitofWork(ApplicationDbcontext dbcontext, 
             
-            IOrderRepository orderRepository, ICategoryRepository categoryRepository)
+            ICategoryRepository categoryRepository, IProductRepository productRepository)
 
         
         {
             _Dbcontext = dbcontext;
-            _playerRepository = playerRepository;
-            _bignnersRepository = bignnersRepository;
-            _orderRepository = orderRepository;
             _categoryRepository = categoryRepository;
+            _productRepository = productRepository;
         }
 
       

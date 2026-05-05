@@ -4,10 +4,10 @@ using REPO_GENERICMETHOD.Models;
 
 namespace REPO_GENERICMETHOD.DAL.Repositories
 {
-    public class BignnersRepository:GenericRepository<Bignners>,IBignnersRepository
+    public class ProductRepository:GenericRepository<Product>,IProductRepository
     {
 
-        public BignnersRepository(ApplicationDbcontext dbcontext): base(dbcontext)
+        public ProductRepository(ApplicationDbcontext dbcontext): base(dbcontext)
         {
         
         

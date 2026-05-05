@@ -21,30 +21,6 @@ namespace REPO_GENERICMETHOD.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("REPO_GENERICMETHOD.Models.Bignners", b =>
-                {
-                    b.Property<int>("ID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
-
-                    b.Property<int>("B_Age")
-                        .HasColumnType("int");
-
-                    b.Property<string>("B_Level")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("B_Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("ID");
-
-                    b.ToTable("BignnersRec");
-                });
-
             modelBuilder.Entity("REPO_GENERICMETHOD.Models.Category", b =>
                 {
                     b.Property<int>("Id")
@@ -70,61 +46,6 @@ namespace REPO_GENERICMETHOD.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("REPO_GENERICMETHOD.Models.Order", b =>
-                {
-                    b.Property<int>("OrderId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderId"));
-
-                    b.Property<int>("PlayerId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("ProductID")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Qty")
-                        .HasColumnType("int");
-
-                    b.HasKey("OrderId");
-
-                    b.HasIndex("PlayerId");
-
-                    b.HasIndex("ProductID");
-
-                    b.ToTable("PlayerOrder");
-                });
-
-            modelBuilder.Entity("REPO_GENERICMETHOD.Models.Player", b =>
-                {
-                    b.Property<int>("PlayerID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PlayerID"));
-
-                    b.Property<int>("Player_Age")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Player_Lavel")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("Player_Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.HasKey("PlayerID");
-
-                    b.HasIndex("Player_Name")
-                        .IsUnique();
-
-                    b.ToTable("PlayersRec");
-                });
-
             modelBuilder.Entity("REPO_GENERICMETHOD.Models.Product", b =>
                 {
                     b.Property<int>("ProductId")
@@ -133,42 +54,37 @@ namespace REPO_GENERICMETHOD.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductId"));
 
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int?>("Id")
+                        .HasColumnType("int");
 
                     b.Property<double>("Price")
                         .HasColumnType("float");
 
-                    b.Property<int>("Qty")
-                        .HasColumnType("int");
+                    b.Property<string>("Tittle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ProductId");
+
+                    b.HasIndex("Id");
 
                     b.ToTable("Product");
                 });
 
-            modelBuilder.Entity("REPO_GENERICMETHOD.Models.Order", b =>
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.Product", b =>
                 {
-                    b.HasOne("REPO_GENERICMETHOD.Models.Player", "Player")
+                    b.HasOne("REPO_GENERICMETHOD.Models.Category", "category")
                         .WithMany()
-                        .HasForeignKey("PlayerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("Id");
 
-                    b.HasOne("REPO_GENERICMETHOD.Models.Product", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Player");
-
-                    b.Navigation("Product");
+                    b.Navigation("category");
                 });
 #pragma warning restore 612, 618
         }

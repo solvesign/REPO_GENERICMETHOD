@@ -132,6 +132,8 @@ namespace REPO_GENERICMETHOD.Controllers
 
             _categoryServices.Deletecategorys(res);
             
+            TempData["Success"] = "Deleted successfully";
+
             return RedirectToAction("GetallCategory");
 
         }

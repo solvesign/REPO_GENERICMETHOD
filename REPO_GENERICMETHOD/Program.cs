@@ -13,15 +13,13 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<ApplicationDbcontext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("default")));
 
-builder.Services.AddScoped<IPlayerRepository, PlayerRepository>();
+
 builder.Services.AddScoped<IUnitofWork,  UnitofWork>();
-builder.Services.AddScoped<IPlayerServices, PlayerServices>();
-builder.Services.AddScoped<IBignnersRepository, BignnersRepository>();
-builder.Services.AddScoped<IBignnersServices, BignnersServices>();
-builder.Services.AddScoped<IOrderRepository, OrderRepository>();
-builder.Services.AddScoped<IOrderServices, OrderServices>();
+
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<ICategoryServices, CategoryServices>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IProductServices, ProductServices>();
 
 
 
@@ -47,6 +45,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Player}/{action=GetallPlayers}/{id?}");
+    pattern: "{controller=Category}/{action=GetallCategory}/{id?}");
 
 app.Run();

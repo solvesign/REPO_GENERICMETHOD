@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace REPO_GENERICMETHOD.Models
 {
@@ -10,16 +11,23 @@ namespace REPO_GENERICMETHOD.Models
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int ProductId {  get; set; }
 
-        public string Name { get; set; }
+        public string Tittle { get; set; }
 
-        public int Qty { get; set; }
+        public string Description { get; set; }
 
         public double Price { get; set; }
 
-        public double TotalAmount => Qty * Price;
+         public int CategoryId { get; set; }
+        
+        [ForeignKey("Id")]
+        public Category category { get; set; }
+            
+
+            
 
 
-        public string Description { get; set; }
+
+        
 
 
     }

@@ -11,8 +11,8 @@ using REPO_GENERICMETHOD.DAL.IRepositories;
 namespace REPO_GENERICMETHOD.Migrations
 {
     [DbContext(typeof(ApplicationDbcontext))]
-    [Migration("20260130205427_new_T")]
-    partial class new_T
+    [Migration("20260504201337_new_CateTable")]
+    partial class new_CateTable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,32 +24,29 @@ namespace REPO_GENERICMETHOD.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("REPO_GENERICMETHOD.Models.Player", b =>
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.Category", b =>
                 {
-                    b.Property<int>("PlayerID")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PlayerID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Player_Age")
+                    b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("Player_Lavel")
+                    b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("Player_Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                    b.HasKey("Id");
 
-                    b.HasKey("PlayerID");
+                    b.HasIndex("Name")
+                        .IsUnique();
 
-                    b.ToTable("PlayersRec");
+                    b.ToTable("Categories");
                 });
 #pragma warning restore 612, 618
         }
