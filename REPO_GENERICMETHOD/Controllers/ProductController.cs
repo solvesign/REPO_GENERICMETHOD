@@ -114,7 +114,7 @@ namespace REPO_GENERICMETHOD.Controllers
         { 
 
      
-            var res1 = _productServices.Updateproduct(product);
+             _productServices.Updateproduct(product);
 
             return RedirectToAction("GetAllproduct");
         }
@@ -128,7 +128,7 @@ namespace REPO_GENERICMETHOD.Controllers
 
         }
         [HttpGet]
-        public async Task < IActionResult>  DeleteCAtegory(int id)
+        public async Task < IActionResult>  DeleteProduct(int id)
         {
             var res = await _productServices.GetProductByID(id);
 

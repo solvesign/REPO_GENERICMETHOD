@@ -97,8 +97,6 @@ namespace REPO_GENERICMETHOD.Controllers.Services
                     res.Description = product.Description;
                     res.Price = product.Price;
                     res.CategoryId = product.CategoryId;
-
-
                     _unitofWork.Save();
 
                     return true;
