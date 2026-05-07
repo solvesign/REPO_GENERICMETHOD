@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Identity.Client;
 using REPO_GENERICMETHOD.Controllers.IService;
 using REPO_GENERICMETHOD.DAL.Iinterfaces;
 using REPO_GENERICMETHOD.DAL.IRepositories;
@@ -9,14 +11,19 @@ namespace REPO_GENERICMETHOD.Controllers
     public class ProductController : Controller
     {
         
-        private readonly ApplicationDbcontext _applicationDbcontext;
+        
         private readonly IProductServices _productServices;
+        private readonly ICategoryServices _categoryServices;
+        private readonly IWebHostEnvironment _hostingEnvironment;
 
 
 
-        public ProductController(IProductServices productServices)
+
+        public ProductController(IProductServices productServices,ICategoryServices categoryServices,IWebHostEnvironment hostingEnvironment)
             {
             _productServices = productServices;
+            _categoryServices = categoryServices;
+            _hostingEnvironment = hostingEnvironment;
             
         }
 
@@ -34,7 +41,7 @@ namespace REPO_GENERICMETHOD.Controllers
         //    JqueryDatatablePara para = new JqueryDatatablePara();
 
         //    para.search = "Gri";
-            
+
         //    para.sortcolumn = "Name";
         //    para.sortorder = "asc";
 
@@ -61,34 +68,64 @@ namespace REPO_GENERICMETHOD.Controllers
         //    }
         //        return null;
 
-            
 
-           
+
+
 
 
         //}
         [HttpGet]
         public async Task<IActionResult> ADD_Product()
         {
-            
+            var CategoryName = await _categoryServices.GetAllcategory();
+
+            IEnumerable<SelectListItem> categorylist = CategoryName.Select(x => new SelectListItem
+            {
+                Text = x.Name,
+                Value = x.Id.ToString()
+            });
+
+            ViewData["CategoryNames"] = categorylist;
 
             return View();
         }
+
         [HttpPost]
-        public async Task<IActionResult> ADD_Product(Product product)
+        public async Task<IActionResult> ADD_Product(Product product, IFormFile image)
         {
+            if (image == null || image.Length == 0)
+            {
+                ViewBag.Message = "Please select a file.";
+
+                return View();
+            }
+            //_hostingEnvironment.WebRootPath = "Product";
+
+            string uploadsFolder = Path.Combine(_hostingEnvironment.WebRootPath, "Product");
+                       
+            string fileName = Guid.NewGuid().ToString() + Path.GetExtension(image.FileName);
+            
+            product.ImageUrl = fileName;
+
+            // Save the file
+            using (var stream = new FileStream(fileName, FileMode.Create))
+            {
+                await image.CopyToAsync(stream);
+            }
+
+            TempData["Success"] = $"File uploaded successfully: /Product/{image}";
             try
             {
                 var res = await _productServices.Addproduct(product);
-                
-                TempData["Success"] = "Added successfully"; 
-                
+
+
+                TempData["Success"] = "Added successfully";
+
                 return RedirectToAction("GetAllproduct");
 
             }
-
-            catch 
-            (Exception ex) 
+            catch
+            (Exception ex)
             {
                 TempData["error"] = "Duplicate Name found";
 
@@ -96,9 +133,15 @@ namespace REPO_GENERICMETHOD.Controllers
 
 
             }
-           
+
+
             
+
+
+
         }
+        
+
         [HttpGet]
 
         public async Task <IActionResult> Updateproduct(int id)
@@ -114,7 +157,7 @@ namespace REPO_GENERICMETHOD.Controllers
         { 
 
      
-             _productServices.Updateproduct(product);
+            var result = await _productServices.Updateproduct(product);
 
             return RedirectToAction("GetAllproduct");
         }

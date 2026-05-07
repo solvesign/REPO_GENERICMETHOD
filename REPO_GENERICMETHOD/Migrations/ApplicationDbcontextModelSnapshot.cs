@@ -64,6 +64,10 @@ namespace REPO_GENERICMETHOD.Migrations
                     b.Property<int?>("Id")
                         .HasColumnType("int");
 
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<double>("Price")
                         .HasColumnType("float");
 

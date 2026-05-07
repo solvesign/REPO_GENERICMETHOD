@@ -15,7 +15,6 @@ builder.Services.AddDbContext<ApplicationDbcontext>(options => options.UseSqlSer
 
 
 builder.Services.AddScoped<IUnitofWork,  UnitofWork>();
-
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<ICategoryServices, CategoryServices>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();

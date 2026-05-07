@@ -112,7 +112,7 @@ namespace REPO_GENERICMETHOD.Controllers
         { 
 
      
-            var res1 = _categoryServices.Updatecategory(category);
+            var res1 = await _categoryServices.Updatecategory(category);
 
             return RedirectToAction("GetallCategory");
         }

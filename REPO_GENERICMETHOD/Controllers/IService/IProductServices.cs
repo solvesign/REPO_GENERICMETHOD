@@ -12,7 +12,7 @@ namespace REPO_GENERICMETHOD.Controllers.IService
 
         Task  <Product> GetProductByID(int Id);
 
-       Task <bool> Updateproduct(Product product);
+       Task<bool> Updateproduct(Product product);
 
     }
 }

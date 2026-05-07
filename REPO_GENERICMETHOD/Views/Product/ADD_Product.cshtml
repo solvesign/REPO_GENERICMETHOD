@@ -10,8 +10,8 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="ADD_Product">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <form asp-action="ADD_Product" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger">></div>
             <div class="form-group">
                 <label asp-for="Tittle" class="control-label"></label>
                 <input asp-for="Tittle" class="form-control" />
@@ -27,11 +27,20 @@
                 <input asp-for="Price" class="form-control" />
                 <span asp-validation-for="Price" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="CategoryId" class="control-label"></label>
-                <input asp-for="CategoryId" class="form-control" />
-                <span asp-validation-for="CategoryId" class="text-danger"></span>
-            </div>
+            <div>
+                
+                <label for="exampleSelect1" class="form-label mt-4"> CategoryList</label>
+                <select class="form-select" asp-for="CategoryId" asp-items=@(ViewData["CategoryNames"] as IEnumerable<SelectListItem>) id="exampleSelect1">
+        <option></option>
+        
+      </select>
+
+                <div class="form-group">
+                    <label asp-for="ImageUrl" class="control-label"></label>
+                    <input type="file" name="image" asp-for="ImageUrl" class="form-control" />
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                </div>
+    </div>>
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>

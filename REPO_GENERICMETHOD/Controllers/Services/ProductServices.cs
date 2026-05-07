@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using REPO_GENERICMETHOD.Controllers.IService;
 using REPO_GENERICMETHOD.DAL.Iinterfaces;
+using REPO_GENERICMETHOD.DAL.IRepositories;
 using REPO_GENERICMETHOD.Models;
 namespace REPO_GENERICMETHOD.Controllers.Services
 {
@@ -9,10 +10,13 @@ namespace REPO_GENERICMETHOD.Controllers.Services
     {
 
         private readonly IUnitofWork _unitofWork;
-
+       
+       
         public ProductServices(IUnitofWork unitofWork)
         {
             _unitofWork = unitofWork;
+           
+            
         }
 
         public async Task<bool> Addproduct(Product product)
@@ -76,12 +80,7 @@ namespace REPO_GENERICMETHOD.Controllers.Services
             return null;
 
 
-
-
-
-
-
-        }
+            }
 
         public async Task<bool> Updateproduct(Product product)
         {
@@ -97,7 +96,9 @@ namespace REPO_GENERICMETHOD.Controllers.Services
                     res.Description = product.Description;
                     res.Price = product.Price;
                     res.CategoryId = product.CategoryId;
+                                       
                     _unitofWork.Save();
+
 
                     return true;
 

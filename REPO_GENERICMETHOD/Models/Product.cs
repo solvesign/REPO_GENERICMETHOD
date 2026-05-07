@@ -21,6 +21,8 @@ namespace REPO_GENERICMETHOD.Models
         
         [ForeignKey("Id")]
         public Category category { get; set; }
+
+        public string ImageUrl { get; set; }
             
 
             
