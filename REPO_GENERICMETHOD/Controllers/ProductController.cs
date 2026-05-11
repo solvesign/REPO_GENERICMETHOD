@@ -95,25 +95,39 @@ namespace REPO_GENERICMETHOD.Controllers
         {
             if (image == null || image.Length == 0)
             {
-                ViewBag.Message = "Please select a file.";
+                TempData["Success"] = "Please select a file.";
 
                 return View();
             }
-            //_hostingEnvironment.WebRootPath = "Product";
-
-            string uploadsFolder = Path.Combine(_hostingEnvironment.WebRootPath, "Product");
-                       
-            string fileName = Guid.NewGuid().ToString() + Path.GetExtension(image.FileName);
             
-            product.ImageUrl = fileName;
+            //creating folder Path
+            string uploadsFolder = Path.Combine(_hostingEnvironment.WebRootPath, "Product");
 
-            // Save the file
-            using (var stream = new FileStream(fileName, FileMode.Create))
+            // Ensure folder exists
+            
+            if (!Directory.Exists(uploadsFolder))
+            {
+                Directory.CreateDirectory(uploadsFolder);
+            }
+
+            string fileName = Guid.NewGuid().ToString() + Path.GetExtension(image.FileName);
+
+            // save file inside wwwroot/Product folder
+
+            string filePath = Path.Combine(uploadsFolder, fileName);
+
+                      
+            using (var stream = new FileStream(filePath, FileMode.Create))
             {
                 await image.CopyToAsync(stream);
             }
 
             TempData["Success"] = $"File uploaded successfully: /Product/{image}";
+           
+            // Save file name to Db
+            
+            product.ImageUrl = fileName;
+            
             try
             {
                 var res = await _productServices.Addproduct(product);
