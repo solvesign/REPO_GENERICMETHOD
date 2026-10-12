@@ -5,6 +5,9 @@ using REPO_GENERICMETHOD.Controllers.IService;
 using REPO_GENERICMETHOD.DAL.Iinterfaces;
 using REPO_GENERICMETHOD.DAL.IRepositories;
 using REPO_GENERICMETHOD.Models;
+using System.ComponentModel.DataAnnotations;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
+
 
 namespace REPO_GENERICMETHOD.Controllers
 {
@@ -15,22 +18,29 @@ namespace REPO_GENERICMETHOD.Controllers
         private readonly IProductServices _productServices;
         private readonly ICategoryServices _categoryServices;
         private readonly IWebHostEnvironment _hostingEnvironment;
+        private readonly IProductRepository _productRepository;
 
 
 
 
-        public ProductController(IProductServices productServices,ICategoryServices categoryServices,IWebHostEnvironment hostingEnvironment)
+
+        public ProductController(IProductServices productServices,ICategoryServices categoryServices,IWebHostEnvironment hostingEnvironment, IProductRepository productRepository)
             {
             _productServices = productServices;
             _categoryServices = categoryServices;
             _hostingEnvironment = hostingEnvironment;
+            _productRepository = productRepository;
             
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAllProduct()
         {
-            var res = await _productServices.GetAllproduct();
+
+            var res = await _productRepository.GetAllproduct();
+
+            
+
 
             return View(res);
         }
@@ -77,22 +87,52 @@ namespace REPO_GENERICMETHOD.Controllers
         [HttpGet]
         public async Task<IActionResult> ADD_Product()
         {
-            var CategoryName = await _categoryServices.GetAllcategory();
+            var CategoryList = await _categoryServices.GetAllcategory();
 
-            IEnumerable<SelectListItem> categorylist = CategoryName.Select(x => new SelectListItem
+            IEnumerable<SelectListItem> categoryName = CategoryList.Select(x => new SelectListItem
             {
                 Text = x.Name,
                 Value = x.Id.ToString()
+
             });
 
-            ViewData["CategoryNames"] = categorylist;
+            ViewData["CategoryNames"] = categoryName;
+            
 
             return View();
         }
 
         [HttpPost]
+       
+
         public async Task<IActionResult> ADD_Product(Product product, IFormFile image)
         {
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var res = await _productServices.Addproduct(product);
+
+
+                    TempData["Success"] = "Added successfully";
+
+                    return RedirectToAction("GetAllproduct");
+
+                }
+                catch
+                (Exception ex)
+                {
+                    TempData["error"] = "Duplicate Name found";
+
+                    return RedirectToAction("GetAllproduct");
+
+
+                }
+
+            }
+
+
             if (image == null || image.Length == 0)
             {
                 TempData["Success"] = "Please select a file.";
@@ -103,8 +143,9 @@ namespace REPO_GENERICMETHOD.Controllers
             //creating folder Path
             string uploadsFolder = Path.Combine(_hostingEnvironment.WebRootPath, "Product");
 
-            // Ensure folder exists
-            
+            //Ensure folder exists
+
+
             if (!Directory.Exists(uploadsFolder))
             {
                 Directory.CreateDirectory(uploadsFolder);
@@ -127,34 +168,20 @@ namespace REPO_GENERICMETHOD.Controllers
             // Save file name to Db
             
             product.ImageUrl = fileName;
-            
-            try
-            {
-                var res = await _productServices.Addproduct(product);
 
 
-                TempData["Success"] = "Added successfully";
-
-                return RedirectToAction("GetAllproduct");
-
-            }
-            catch
-            (Exception ex)
-            {
-                TempData["error"] = "Duplicate Name found";
-
-                return RedirectToAction("GetAllproduct");
 
 
-            }
 
+            return RedirectToAction("GetAllproduct");
 
-            
 
 
 
         }
-        
+
+              
+
 
         [HttpGet]
 

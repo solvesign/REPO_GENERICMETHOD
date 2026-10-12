@@ -11,8 +11,8 @@ using REPO_GENERICMETHOD.DAL.IRepositories;
 namespace REPO_GENERICMETHOD.Migrations
 {
     [DbContext(typeof(ApplicationDbcontext))]
-    [Migration("20260504201337_new_CateTable")]
-    partial class new_CateTable
+    [Migration("20260518172010_updatetable")]
+    partial class updatetable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -47,6 +47,51 @@ namespace REPO_GENERICMETHOD.Migrations
                         .IsUnique();
 
                     b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.Product", b =>
+                {
+                    b.Property<int>("ProductId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductId"));
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double>("Price")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Tittle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ProductId");
+
+                    b.HasIndex("Id");
+
+                    b.ToTable("Product");
+                });
+
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.Product", b =>
+                {
+                    b.HasOne("REPO_GENERICMETHOD.Models.Category", "category")
+                        .WithMany()
+                        .HasForeignKey("Id");
+
+                    b.Navigation("category");
                 });
 #pragma warning restore 612, 618
         }

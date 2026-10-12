@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 using REPO_GENERICMETHOD.Controllers.IService;
 using REPO_GENERICMETHOD.DAL.Iinterfaces;
 using REPO_GENERICMETHOD.DAL.IRepositories;
+using REPO_GENERICMETHOD.DTO;
 using REPO_GENERICMETHOD.Models;
 namespace REPO_GENERICMETHOD.Controllers.Services
 {
@@ -66,8 +67,9 @@ namespace REPO_GENERICMETHOD.Controllers.Services
 
             var res = await _unitofWork._productRepository.GetAll();
 
-            return res;
+            return (res);
         }
+
 
         public async Task<Product> GetProductByID(int Id)
         {

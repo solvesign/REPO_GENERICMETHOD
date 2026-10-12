@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore.Update.Internal;
+using REPO_GENERICMETHOD.DTO;
 using REPO_GENERICMETHOD.Models;
 
 namespace REPO_GENERICMETHOD.Controllers.IService

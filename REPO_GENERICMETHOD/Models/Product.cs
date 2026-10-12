@@ -9,19 +9,24 @@ namespace REPO_GENERICMETHOD.Models
         [Key]
        
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+
+        
         public int ProductId {  get; set; }
-
+        [Required]
         public string Tittle { get; set; }
-
+        [Required]
+        [MaxLength(50)]
+        [MinLength(5)]
         public string Description { get; set; }
-
+      
         public double Price { get; set; }
-
-         public int CategoryId { get; set; }
+        [Required]
+        public int CategoryId { get; set; }
         
         [ForeignKey("Id")]
         public Category category { get; set; }
 
+       
         public string ImageUrl { get; set; }
             
 
