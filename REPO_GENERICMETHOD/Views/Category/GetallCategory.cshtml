@@ -34,17 +34,17 @@
                     <td>@item.Description</td>
 
                     <td>
-                        <a asp-action="Edit_Category" asp-route-id="@item.Id"
+                        <a asp-action="Edit_Category" asp-route-id="@item.CategoryId"
                            class="btn btn-warning btn-sm me-2">
                             Edit
                         </a>
 
-                        <a asp-action="DetailsofCategory" asp-route-id="@item.Id"
+                        <a asp-action="DetailsofCategory" asp-route-id="@item.CategoryId"
                            class="btn btn-info btn-sm text-white me-2">
                             Details
                         </a>
 
-                        <a asp-action="DeleteCategory" asp-route-id="@item.Id"
+                        <a asp-action="DeleteCategory" asp-route-id="@item.CategoryId"
                            class="btn btn-danger btn-sm">
                             Delete
                         </a>

@@ -23,7 +23,7 @@ namespace REPO_GENERICMETHOD.Models
         [Required]
         public int CategoryId { get; set; }
         
-        [ForeignKey("Id")]
+        [ForeignKey("CategoryId")]
         public Category category { get; set; }
 
        

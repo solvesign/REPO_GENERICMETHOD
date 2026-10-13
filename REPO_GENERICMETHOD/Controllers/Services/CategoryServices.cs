@@ -88,11 +88,11 @@ namespace REPO_GENERICMETHOD.Controllers.Services
 
             if (category != null)
             {
-                var res = await _unitofWork._categoryRepository.GetById(category.Id);
+                var res = await _unitofWork._categoryRepository.GetById(category.CategoryId);
 
                 if (res != null)
                 {
-                    res.Id = category.Id;
+                    res.CategoryId = category.CategoryId;
                     res.Name = category.Name;
                     res.Description = category.Description;
 

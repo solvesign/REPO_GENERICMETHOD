@@ -23,9 +23,10 @@ namespace REPO_GENERICMETHOD.DAL.Repositories
             var results =   _context.Product
            .Join(_context.Categories,
           p => p.CategoryId,
-          c => c.Id,
+          c => c.CategoryId,
           (p, c) => new ProductViewModel
           {
+              ProductId =p.ProductId,
               Tittle = p.Tittle,
               Price = p.Price,
               CategoryName = c.Name

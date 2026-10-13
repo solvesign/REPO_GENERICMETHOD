@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Identity.Client;
 using REPO_GENERICMETHOD.Controllers.IService;
@@ -92,7 +93,7 @@ namespace REPO_GENERICMETHOD.Controllers
             IEnumerable<SelectListItem> categoryName = CategoryList.Select(x => new SelectListItem
             {
                 Text = x.Name,
-                Value = x.Id.ToString()
+                Value = x.CategoryId.ToString()
 
             });
 
@@ -105,9 +106,65 @@ namespace REPO_GENERICMETHOD.Controllers
         [HttpPost]
        
 
-        public async Task<IActionResult> ADD_Product(Product product, IFormFile image)
+        public async Task<IActionResult> ADD_Product(Product product, IFormFile file)
         {
+            if (file == null || file.Length == 0)
+            {
+                TempData["Success"] = "Please select a file.";
 
+                return View();
+            }
+
+            // Path.Combine(_hostingEnvironment.WebRootPath) =
+            // Using to access "wwwroot"folder 
+
+            string wwwrootfolder = _hostingEnvironment.WebRootPath;
+
+            //Ensure folder exists
+
+
+            //if (!Directory.Exists())
+            //{
+            //    Directory.CreateDirectory(uploadsFolder);
+            //}
+
+            // Path.GetExtension(file.FileName)  =  Help to pick up the file Extention(eg: ,jpeg,.ppt ) 
+
+            // Guid.NewGuid().ToString() = using to create a  global unique file name 
+
+            if (file != null)
+
+            {
+                string fileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
+
+                string Accessfolder = Path.Combine(wwwrootfolder, @"Image\ProductImages");
+
+                using (var filestream = new FileStream(Path.Combine(Accessfolder, fileName), FileMode.Create))
+                {
+                    file.CopyTo(filestream);
+                }
+
+                product.ImageUrl = @"Image\ProductImages";
+            }
+            // save file inside wwwroot/Product folder
+
+            //string filePath = Path.Combine(uploadsFolder, fileName);
+
+
+            //using (var stream = new FileStream(filePath, FileMode.Create))
+            //{
+            //    await image.CopyToAsync(stream);
+            //}
+
+            // TempData["Success"] = $"File uploaded successfully: /Product/{image}";
+
+            // Save file name to Db
+
+            // product.ImageUrl = fileName;
+
+
+            ModelState.Remove("category");
+            ModelState.Remove("ImageUrl");
             if (ModelState.IsValid)
             {
                 try
@@ -133,42 +190,7 @@ namespace REPO_GENERICMETHOD.Controllers
             }
 
 
-            if (image == null || image.Length == 0)
-            {
-                TempData["Success"] = "Please select a file.";
-
-                return View();
-            }
             
-            //creating folder Path
-            string uploadsFolder = Path.Combine(_hostingEnvironment.WebRootPath, "Product");
-
-            //Ensure folder exists
-
-
-            if (!Directory.Exists(uploadsFolder))
-            {
-                Directory.CreateDirectory(uploadsFolder);
-            }
-
-            string fileName = Guid.NewGuid().ToString() + Path.GetExtension(image.FileName);
-
-            // save file inside wwwroot/Product folder
-
-            string filePath = Path.Combine(uploadsFolder, fileName);
-
-                      
-            using (var stream = new FileStream(filePath, FileMode.Create))
-            {
-                await image.CopyToAsync(stream);
-            }
-
-            TempData["Success"] = $"File uploaded successfully: /Product/{image}";
-           
-            // Save file name to Db
-            
-            product.ImageUrl = fileName;
-
 
 
 

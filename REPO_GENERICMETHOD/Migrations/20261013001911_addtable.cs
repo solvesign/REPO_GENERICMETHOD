@@ -5,7 +5,7 @@
 namespace REPO_GENERICMETHOD.Migrations
 {
     /// <inheritdoc />
-    public partial class updatetable : Migration
+    public partial class addtable : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -14,14 +14,14 @@ namespace REPO_GENERICMETHOD.Migrations
                 name: "Categories",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
+                    CategoryId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Categories", x => x.Id);
+                    table.PrimaryKey("PK_Categories", x => x.CategoryId);
                 });
 
             migrationBuilder.CreateTable(
@@ -31,7 +31,7 @@ namespace REPO_GENERICMETHOD.Migrations
                     ProductId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Tittle = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     Price = table.Column<double>(type: "float", nullable: false),
                     CategoryId = table.Column<int>(type: "int", nullable: false),
                     Id = table.Column<int>(type: "int", nullable: true),
@@ -44,7 +44,7 @@ namespace REPO_GENERICMETHOD.Migrations
                         name: "FK_Product_Categories_Id",
                         column: x => x.Id,
                         principalTable: "Categories",
-                        principalColumn: "Id");
+                        principalColumn: "CategoryId");
                 });
 
             migrationBuilder.CreateIndex(

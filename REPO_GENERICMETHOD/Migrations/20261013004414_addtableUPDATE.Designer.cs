@@ -11,8 +11,8 @@ using REPO_GENERICMETHOD.DAL.IRepositories;
 namespace REPO_GENERICMETHOD.Migrations
 {
     [DbContext(typeof(ApplicationDbcontext))]
-    [Migration("20260518172010_updatetable")]
-    partial class updatetable
+    [Migration("20261013004414_addtableUPDATE")]
+    partial class addtableUPDATE
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -26,11 +26,11 @@ namespace REPO_GENERICMETHOD.Migrations
 
             modelBuilder.Entity("REPO_GENERICMETHOD.Models.Category", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("CategoryId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CategoryId"));
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -41,7 +41,7 @@ namespace REPO_GENERICMETHOD.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.HasKey("Id");
+                    b.HasKey("CategoryId");
 
                     b.HasIndex("Name")
                         .IsUnique();
@@ -62,10 +62,8 @@ namespace REPO_GENERICMETHOD.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int?>("Id")
-                        .HasColumnType("int");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("ImageUrl")
                         .IsRequired()
@@ -80,7 +78,7 @@ namespace REPO_GENERICMETHOD.Migrations
 
                     b.HasKey("ProductId");
 
-                    b.HasIndex("Id");
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("Product");
                 });
@@ -89,7 +87,9 @@ namespace REPO_GENERICMETHOD.Migrations
                 {
                     b.HasOne("REPO_GENERICMETHOD.Models.Category", "category")
                         .WithMany()
-                        .HasForeignKey("Id");
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("category");
                 });
