@@ -9,8 +9,7 @@ namespace REPO_GENERICMETHOD.Models
         [Key]
        
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-
-        
+               
         public int ProductId {  get; set; }
         [Required]
         public string Tittle { get; set; }
@@ -24,7 +23,7 @@ namespace REPO_GENERICMETHOD.Models
         public int CategoryId { get; set; }
         
         [ForeignKey("CategoryId")]
-        public Category category { get; set; }
+        public Category Categories { get; set; }
 
        
         public string ImageUrl { get; set; }

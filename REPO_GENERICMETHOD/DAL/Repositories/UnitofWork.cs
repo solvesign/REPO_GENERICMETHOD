@@ -10,17 +10,20 @@ namespace REPO_GENERICMETHOD.DAL.Repositories
 
         public ICategoryRepository _categoryRepository { get; }
         public IProductRepository _productRepository { get; }
-
+        public IProductImageRepository _productImageRepository { get; }
+        
         private readonly ApplicationDbcontext _Dbcontext;
         public UnitofWork(ApplicationDbcontext dbcontext, 
             
-            ICategoryRepository categoryRepository, IProductRepository productRepository)
+            ICategoryRepository categoryRepository, IProductRepository productRepository,IProductImageRepository
+            imageRepository)
 
         
         {
             _Dbcontext = dbcontext;
             _categoryRepository = categoryRepository;
             _productRepository = productRepository;
+            _productImageRepository = imageRepository;
         }
 
       

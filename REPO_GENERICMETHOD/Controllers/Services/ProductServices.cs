@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using REPO_GENERICMETHOD.Controllers.IService;
 using REPO_GENERICMETHOD.DAL.Iinterfaces;
@@ -11,13 +12,14 @@ namespace REPO_GENERICMETHOD.Controllers.Services
     {
 
         private readonly IUnitofWork _unitofWork;
-       
-       
-        public ProductServices(IUnitofWork unitofWork)
+
+        private readonly ICategoryServices _categoryServices;
+
+
+        public ProductServices(IUnitofWork unitofWork, ICategoryServices categoryServices)
         {
             _unitofWork = unitofWork;
-           
-            
+            _categoryServices = categoryServices;
         }
 
         public async Task<bool> Addproduct(Product product)
@@ -75,14 +77,17 @@ namespace REPO_GENERICMETHOD.Controllers.Services
         {
             if (Id > 0)
             {
-                var res = await _unitofWork._productRepository.GetById(Id);
+                var res = await _unitofWork._productRepository.GetById(Id); 
 
+                
                 return res;
             }
+
+
             return null;
 
 
-            }
+        }
 
         public async Task<bool> Updateproduct(Product product)
         {
@@ -90,7 +95,7 @@ namespace REPO_GENERICMETHOD.Controllers.Services
             if (product != null)
             {
                 var res = await _unitofWork._productRepository.GetById(product.ProductId);
-                    
+
                 if (res != null)
                 {
                     res.ProductId = product.ProductId;
@@ -98,7 +103,7 @@ namespace REPO_GENERICMETHOD.Controllers.Services
                     res.Description = product.Description;
                     res.Price = product.Price;
                     res.CategoryId = product.CategoryId;
-                                       
+
                     _unitofWork.Save();
 
 

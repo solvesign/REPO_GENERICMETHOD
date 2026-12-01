@@ -1,58 +1,101 @@
-﻿@model IEnumerable<REPO_GENERICMETHOD.DTO.ProductViewModel>
-<partial name="_Notification">
+﻿For a modern horizontal one-line layout, each product can be displayed as a single row card instead of a table. This looks much cleaner and more professional.
+
+@model IEnumerable<REPO_GENERICMETHOD.DTO.ProductViewModel>
+
+<partial name="_Notification" />
+
 @{
-    ViewData["Title"] = "GetAllProduct";
+    ViewData["Title"] = "Products";
 }
 
-<h1>GetAllProduct</h1>
+<div class="container mt-4">
 
-<p>
-    <a asp-action="ADD_Product">Create New Product</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Tittle)
-            </th>
-           @*  <th>
-                @Html.DisplayNameFor(model => model.Description)
-            </th *@>
-            <th>
-                @Html.DisplayNameFor(model => model.Price)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CategoryName)
-            </th>
-               
-                
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) 
-{
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Tittle)
-            </td>
-            @* <td>
-                @Html.DisplayFor(modelItem => item.Description)
-            </td> *@
-            <td>
-                @Html.DisplayFor(modelItem => item.Price)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CategoryName)
-            </td>
-                  
-                    
-                    <td>
-            <td>
-                    <a asp-action="Updateproduct" asp-route-id="@item.ProductId">Edit</a> |
-                    <a asp-action="DetailsofProduct" asp-route-id="@item.ProductId">Details</a> |
-                    <a asp-action="DeleteProduct" asp-route-id="@item.ProductId">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">Product Management</h2>
+
+        <a asp-action="ADD_Product" class="btn btn-primary">
+            + Add Product
+        </a>
+    </div>
+
+    @foreach (var item in Model)
+    {
+        <div class="card shadow-sm border-0 mb-3 product-row">
+            <div class="card-body">
+
+                <div class="row align-items-center">
+
+                    <!-- Product Name -->
+                    <div class="col-md-4">
+                        <h5 class="fw-bold mb-0 text-primary">
+                            @item.Tittle
+                        </h5>
+                    </div>
+
+                     <!-- Price -->
+                    <div class="col-md-2">
+                        <span class="fw-bold text-success fs-5">
+                            $@item.Price
+                        </span>
+                    </div>
+                    <!-- Category -->
+                    <div class="col-md-2">
+                        <span class="badge bg-secondary">
+                            @item.CategoryName
+                        </span>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="col-md-4 text-md-end mt-2 mt-md-0">
+
+                        <a asp-action="Updateproduct"
+                           asp-route-id="@item.ProductId"
+                           class="btn btn-outline-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-action="DetailsofProduct"
+                           asp-route-id="@item.ProductId"
+                           class="btn btn-outline-info btn-sm">
+                            Details
+                        </a>
+
+                        <a asp-action="DeleteProduct"
+                           asp-route-id="@item.ProductId"
+                           class="btn btn-outline-danger btn-sm">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    }
+
+</div>
+
+<style>
+    .product-row {
+        border-radius: 15px;
+        transition: all .3s ease;
+        background: #fff;
+    }
+
+        .product-row:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,.12) !important;
+            border-left: 5px solid #0d6efd;
+        }
+
+    .badge {
+        padding: 8px 12px;
+        font-size: .9rem;
+    }
+
+    .btn {
+        border-radius: 8px;
+    }
+</style>
+

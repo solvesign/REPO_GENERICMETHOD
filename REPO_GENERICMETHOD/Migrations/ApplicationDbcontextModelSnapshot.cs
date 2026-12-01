@@ -80,15 +80,48 @@ namespace REPO_GENERICMETHOD.Migrations
                     b.ToTable("Product");
                 });
 
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.ProductImage", b =>
+                {
+                    b.Property<int>("ProductImageID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductImageID"));
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ProductImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ProductImageID");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductImages");
+                });
+
             modelBuilder.Entity("REPO_GENERICMETHOD.Models.Product", b =>
                 {
-                    b.HasOne("REPO_GENERICMETHOD.Models.Category", "category")
+                    b.HasOne("REPO_GENERICMETHOD.Models.Category", "Categories")
                         .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("category");
+                    b.Navigation("Categories");
+                });
+
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.ProductImage", b =>
+                {
+                    b.HasOne("REPO_GENERICMETHOD.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
                 });
 #pragma warning restore 612, 618
         }

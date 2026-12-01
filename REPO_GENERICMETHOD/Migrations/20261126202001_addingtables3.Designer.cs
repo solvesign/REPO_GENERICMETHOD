@@ -11,8 +11,8 @@ using REPO_GENERICMETHOD.DAL.IRepositories;
 namespace REPO_GENERICMETHOD.Migrations
 {
     [DbContext(typeof(ApplicationDbcontext))]
-    [Migration("20261013001911_addtable")]
-    partial class addtable
+    [Migration("20261126202001_addingtables3")]
+    partial class addingtables3
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -49,6 +49,23 @@ namespace REPO_GENERICMETHOD.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.NewTable", b =>
+                {
+                    b.Property<int>("NewTableId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("NewTableId"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("NewTableId");
+
+                    b.ToTable("GenericMethods");
+                });
+
             modelBuilder.Entity("REPO_GENERICMETHOD.Models.Product", b =>
                 {
                     b.Property<int>("ProductId")
@@ -65,9 +82,6 @@ namespace REPO_GENERICMETHOD.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int?>("Id")
-                        .HasColumnType("int");
-
                     b.Property<string>("ImageUrl")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -81,18 +95,53 @@ namespace REPO_GENERICMETHOD.Migrations
 
                     b.HasKey("ProductId");
 
-                    b.HasIndex("Id");
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("Product");
+                });
+
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.ProductImage", b =>
+                {
+                    b.Property<int>("ProductImageID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductImageID"));
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ProductImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ProductImageID");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductImages");
                 });
 
             modelBuilder.Entity("REPO_GENERICMETHOD.Models.Product", b =>
                 {
                     b.HasOne("REPO_GENERICMETHOD.Models.Category", "category")
                         .WithMany()
-                        .HasForeignKey("Id");
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("category");
+                });
+
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.ProductImage", b =>
+                {
+                    b.HasOne("REPO_GENERICMETHOD.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
                 });
 #pragma warning restore 612, 618
         }

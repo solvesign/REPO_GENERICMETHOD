@@ -20,8 +20,8 @@ namespace REPO_GENERICMETHOD.DAL.Repositories
 
         public async Task<IEnumerable<ProductViewModel>> GetAllproduct()
         {
-            var results =   _context.Product
-           .Join(_context.Categories,
+            var results =    _context.Product
+           .Join (_context.Categories,
           p => p.CategoryId,
           c => c.CategoryId,
           (p, c) => new ProductViewModel
