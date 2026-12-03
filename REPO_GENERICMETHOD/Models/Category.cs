@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace REPO_GENERICMETHOD.Models
 {
-    [Index (nameof(Name), IsUnique = true)]
+    [Index (nameof(CategoryName), IsUnique = true)] // using to avoid duplicate naming 
     public class Category
     {
         
@@ -12,7 +12,7 @@ namespace REPO_GENERICMETHOD.Models
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int CategoryId { get; set; }
 
-        public string Name { get; set; }
+        public string CategoryName { get; set; }
         
         [StringLength(50)]
         public string Description { get; set; }

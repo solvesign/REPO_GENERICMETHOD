@@ -6,6 +6,10 @@ using REPO_GENERICMETHOD.DAL.IRepositories;
 
 namespace REPO_GENERICMETHOD.DAL.Repositories
 {
+    //mutable = object's data can change after the creation (example all class, string builder  )
+    //immutable = object's data can't change after the creation (string , int etc)
+
+
     public class GenericRepository<T> : IGenericRepository<T> where T : class
     {
         private readonly ApplicationDbcontext _dbcontext;
@@ -48,7 +52,7 @@ namespace REPO_GENERICMETHOD.DAL.Repositories
 
         public void Update(T entity)
         {
-            _dbcontext.Set<T>().Update(entity);
+         _dbcontext.Set<T>().Update(entity);
         }
     }
 }

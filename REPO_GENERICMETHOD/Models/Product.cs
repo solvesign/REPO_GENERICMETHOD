@@ -23,17 +23,22 @@ namespace REPO_GENERICMETHOD.Models
         public int CategoryId { get; set; }
         
         [ForeignKey("CategoryId")]
-        public Category Categories { get; set; }
-
-       
-        public string ImageUrl { get; set; }
-            
-
-            
+        public Category Categories { get; set; } // created foreign key
 
 
+        //public string ImageUrl { get; set; } // this is for save the imagefile name but not required because we are using the ProductImage table to save the multiple images of product
 
-        
+        public List<ProductImage> ProductImages { get; set; } // this is for save the multiple images into productImages table in the database
+
+
+
+
+
+
+
+
+
+
 
 
     }

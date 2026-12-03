@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -22,17 +23,19 @@ namespace REPO_GENERICMETHOD.Controllers
         private readonly ICategoryServices _categoryServices;
         private readonly IWebHostEnvironment _hostingEnvironment;
         private readonly IProductRepository _productRepository;
+        private readonly IProductImageRepository _productImageRepository;
 
 
 
 
 
-        public ProductController(IProductServices productServices, ICategoryServices categoryServices, IWebHostEnvironment hostingEnvironment, IProductRepository productRepository)
+        public ProductController(IProductServices productServices, ICategoryServices categoryServices,IProductImageRepository productImageRepository, IWebHostEnvironment hostingEnvironment, IProductRepository productRepository)
         {
             _productServices = productServices;
             _categoryServices = categoryServices;
             _hostingEnvironment = hostingEnvironment;
             _productRepository = productRepository;
+            _productImageRepository = productImageRepository;
 
         }
 
@@ -94,7 +97,7 @@ namespace REPO_GENERICMETHOD.Controllers
 
             IEnumerable<SelectListItem> categoryName = CategoryList.Select(x => new SelectListItem
             {
-                Text = x.Name,
+                Text = x.CategoryName,
                 Value = x.CategoryId.ToString()
 
             });
@@ -151,8 +154,22 @@ namespace REPO_GENERICMETHOD.Controllers
                         {
                             filestream.CopyTo(filestream);
                         }
+                        //Problem statement = how to save product & productimage in one go while creating New product - we can save product first then get the product id and then save the product image with product id
 
-                        product.ImageUrl = @"Image\ProductImagese" + filename;
+                        // don't need this anymore - product.ImageUrl = @"Image\ProductImagese" + filename; instead of saving file in the ImageUrl saving into ProductImage table
+                        //productImages.Add(new ProductImage { ImageUrl = @"Image\ProductImages" + fileName });
+
+                        var Pimage = new ProductImage(); // creating a new object of ProductImage class to save the product image into ProductImage table
+                        {
+                            Pimage.ProductImageUrl = @"Image\ProductImages" + fileName; //Save the file path into ProductImage table
+
+                            productImages.Add(Pimage); //Save the product image into productImages list to save into ProductImage table
+
+
+                        };
+
+                        
+                        product.ProductImages = productImages;
 
                     }
 
@@ -176,13 +193,15 @@ namespace REPO_GENERICMETHOD.Controllers
 
                 // product.ImageUrl = fileName;
 
-                ModelState.Remove("category");
+                //MOdelState is using to validate the properties 
+
+                ModelState.Remove("category"); //not vaildating the category because we are not passing the category object from view to controller so we need to remove the category from modelstate validation
 
                 ModelState.Remove("ImageUrl");
                 
                 ModelState.Remove("Categories");
 
-                if (ModelState.IsValid)
+                if (ModelState.IsValid) // checking the modelState is valid or not if valid then save the product into database
                 {
                     var res = await _productServices.Addproduct(product);
 
@@ -222,7 +241,7 @@ namespace REPO_GENERICMETHOD.Controllers
 
             IEnumerable<SelectListItem> categoryName = CategoryList.Select(x => new SelectListItem
             {
-                Text = x.Name,
+                Text = x.CategoryName,
                 Value = x.CategoryId.ToString()
 
             });
