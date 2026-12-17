@@ -8,7 +8,7 @@ namespace REPO_GENERICMETHOD.DAL.Iinterfaces
     public interface IProductRepository:IGenericRepository<Product>
     {
         Task< IEnumerable<ProductViewModel>>GetAllproduct();
-
+        Task<Product> GetProductwithProductImage(int id);
 
     }
 }

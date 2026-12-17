@@ -29,7 +29,8 @@ namespace REPO_GENERICMETHOD.Controllers
 
 
 
-        public ProductController(IProductServices productServices, ICategoryServices categoryServices,IProductImageRepository productImageRepository, IWebHostEnvironment hostingEnvironment, IProductRepository productRepository)
+
+        public ProductController(IProductServices productServices, ICategoryServices categoryServices, IProductImageRepository productImageRepository, IWebHostEnvironment hostingEnvironment, IProductRepository productRepository)
         {
             _productServices = productServices;
             _categoryServices = categoryServices;
@@ -108,148 +109,117 @@ namespace REPO_GENERICMETHOD.Controllers
             return View();
         }
 
+
         [HttpPost]
-
-
         public async Task<IActionResult> ADD_Product(Product product, IEnumerable<IFormFile>? multifile)
         {
+
             try
             {
-
-                List<ProductImage> productImages = new List<ProductImage>();
-
-                if (multifile == null)
-                {
-                    TempData["Success"] = "Please select a file.";
-
-                    return View();
-                }
-
-                // Path.Combine(_hostingEnvironment.WebRootPath) =
-                // Using to access "wwwroot"folder 
-
-                string wwwrootfolder = _hostingEnvironment.WebRootPath;
-
-                //Ensure folder exists
-
-
-                //if (!Directory.Exists())
-                //{
-                //    Directory.CreateDirectory(uploadsFolder);
-                //}
-
-                // Path.GetExtension(file.FileName)  =  Help to pick up the file Extention(eg: ,jpeg,.ppt ) 
-
-                // Guid.NewGuid().ToString() = using to create a  global unique file name 
-
-                if (multifile != null)
-
-                    foreach (var filename in multifile)
-                    {
-                        string fileName = Guid.NewGuid().ToString() + Path.GetExtension(filename.FileName);
-
-                        string Accessfolder = Path.Combine(wwwrootfolder, @"Image\ProductImages");
-
-                        using (var filestream = new FileStream(Path.Combine(Accessfolder, fileName), FileMode.Create))
-                        {
-                            filestream.CopyTo(filestream);
-                        }
-                        //Problem statement = how to save product & productimage in one go while creating New product - we can save product first then get the product id and then save the product image with product id
-
-                        // don't need this anymore - product.ImageUrl = @"Image\ProductImagese" + filename; instead of saving file in the ImageUrl saving into ProductImage table
-                        //productImages.Add(new ProductImage { ImageUrl = @"Image\ProductImages" + fileName });
-
-                        var Pimage = new ProductImage(); // creating a new object of ProductImage class to save the product image into ProductImage table
-                        {
-                            Pimage.ProductImageUrl = @"Image\ProductImages" + fileName; //Save the file path into ProductImage table
-
-                            productImages.Add(Pimage); //Save the product image into productImages list to save into ProductImage table
-
-
-                        };
-
-                        
-                        product.ProductImages = productImages;
-
-                    }
-
-
-
-
-
-                // save file inside wwwroot/Product folder
-
-                //string filePath = Path.Combine(uploadsFolder, fileName);
-
-
-                //using (var stream = new FileStream(filePath, FileMode.Create))
-                //{
-                //    await image.CopyToAsync(stream);
-                //}
-
-                // TempData["Success"] = $"File uploaded successfully: /Product/{image}";
-
-                // Save file name to Db
-
-                // product.ImageUrl = fileName;
-
-                //MOdelState is using to validate the properties 
+                //ModelState is using to validate the properties 
 
                 ModelState.Remove("category"); //not vaildating the category because we are not passing the category object from view to controller so we need to remove the category from modelstate validation
 
                 ModelState.Remove("ImageUrl");
-                
+
                 ModelState.Remove("Categories");
 
                 if (ModelState.IsValid) // checking the modelState is valid or not if valid then save the product into database
                 {
-                    var res = await _productServices.Addproduct(product);
+                    List<ProductImage> productImages1 = new List<ProductImage>();
+                   
+                    string wwwrootfolder = _hostingEnvironment.WebRootPath;
 
+                    foreach (var filename in multifile)
+                    {
+                        string NewFileName = Guid.NewGuid().ToString() + Path.GetExtension(filename.FileName);
 
-                    TempData["Success"] = "Added successfully";
+                        string Accessfolder = Path.Combine(wwwrootfolder, @"Image\ProductImages");
 
+                        using (var filestream1 = new FileStream(Path.Combine(Accessfolder, NewFileName), FileMode.Create))
+                        {
+                            filestream1.CopyTo(filestream1);
+                        }
                     
+                        var Pimage = new ProductImage(); // creating a new object of ProductImage class to save the product image into ProductImage table
+
+                        Pimage.ProductImageUrl = @"Image\ProductImages" + NewFileName; //Save the file path into ProductImage table
+
+                        productImages1.Add(Pimage); //Save the product image into productImages list to save into ProductImage table
+
+                        //Save the product image into product object to save into Product table
+
+                        product.ImageUrl = @"Image\ProductImages" + NewFileName;
+                    }
+                    
+                    var res = await _productServices.Addproduct(product);
+                    
+                     TempData["Success"] = "Added successfully";
+
+
+                    return RedirectToAction("GetAllproduct");
+
+
+
 
                 }
 
-                return RedirectToAction("GetAllproduct");
-
-
             }
+
             catch
             (Exception ex)
             {
                 TempData["error"] = "Duplicate Name found";
 
                 return RedirectToAction("GetAllproduct");
-
-
             }
 
-           
+
+
+
+
+
+
+
+
+
+            // Path.Combine(_hostingEnvironment.WebRootPath) =
+            // Using to access "wwwroot"folder 
+
+
+
+            //Ensure folder exists
+
+
+            //if (!Directory.Exists())
+            //{
+            //    Directory.CreateDirectory(uploadsFolder);
+            //}
+
+            // Path.GetExtension(file.FileName)  =  Help to pick up the file Extention(eg: ,jpeg,.ppt ) 
+
+            // Guid.NewGuid().ToString() = using to create a  global unique file name 
+
+
+
+
+
+
+            return RedirectToAction("GetAllproduct");
 
         }
-
-                                         
+                  
+            
 
         [HttpGet]
-
+        
+        //Image loading is not working while editing 
         public async Task <IActionResult> Updateproduct(int id)
         {
             var res = await _productServices.GetProductByID(id);
-            var CategoryList = await _categoryServices.GetAllcategory();
 
-            IEnumerable<SelectListItem> categoryName = CategoryList.Select(x => new SelectListItem
-            {
-                Text = x.CategoryName,
-                Value = x.CategoryId.ToString()
-
-            });
-
-            ViewData["CategoryNames"] = categoryName;
-
-                         
             return View(res);
+                
         }
        
         [HttpPost]
@@ -280,7 +250,7 @@ namespace REPO_GENERICMETHOD.Controllers
             
             TempData["Success"] = "Deleted successfully";
 
-            return RedirectToAction("GetAllproduct");
+            return RedirectToAction("GetAllproduct");`
 
         }
 

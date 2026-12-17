@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace REPO_GENERICMETHOD.Models
@@ -25,10 +26,17 @@ namespace REPO_GENERICMETHOD.Models
         [ForeignKey("CategoryId")]
         public Category Categories { get; set; } // created foreign key
 
+        [ValidateNever]
+        public string ImageUrl { get; set; } // this is for save the imagefile name but not required because we are using the ProductImage table to save the multiple images of product
+        
+        [ValidateNever]
+        public List<ProductImage> ProductImages{ get; set; }
 
-        //public string ImageUrl { get; set; } // this is for save the imagefile name but not required because we are using the ProductImage table to save the multiple images of product
+        //this is for save the multiple imagesUrl into productImages table in the database (one to many relationship)
 
-        public List<ProductImage> ProductImages { get; set; } // this is for save the multiple images into productImages table in the database
+
+
+
 
 
 

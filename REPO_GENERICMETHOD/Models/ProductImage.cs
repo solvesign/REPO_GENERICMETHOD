@@ -6,6 +6,8 @@ namespace REPO_GENERICMETHOD.Models
 {
     public class ProductImage
     {
+
+
         [Key]
        
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)] 

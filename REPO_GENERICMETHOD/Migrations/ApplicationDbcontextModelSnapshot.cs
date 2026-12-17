@@ -29,18 +29,18 @@ namespace REPO_GENERICMETHOD.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CategoryId"));
 
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
                     b.HasKey("CategoryId");
 
-                    b.HasIndex("Name")
+                    b.HasIndex("CategoryName")
                         .IsUnique();
 
                     b.ToTable("Categories");
@@ -61,10 +61,6 @@ namespace REPO_GENERICMETHOD.Migrations
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<double>("Price")
                         .HasColumnType("float");
@@ -116,12 +112,17 @@ namespace REPO_GENERICMETHOD.Migrations
             modelBuilder.Entity("REPO_GENERICMETHOD.Models.ProductImage", b =>
                 {
                     b.HasOne("REPO_GENERICMETHOD.Models.Product", "Product")
-                        .WithMany()
+                        .WithMany("ProductImages")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.Product", b =>
+                {
+                    b.Navigation("ProductImages");
                 });
 #pragma warning restore 612, 618
         }

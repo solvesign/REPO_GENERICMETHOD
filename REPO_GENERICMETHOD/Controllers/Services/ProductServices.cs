@@ -77,7 +77,7 @@ namespace REPO_GENERICMETHOD.Controllers.Services
         {
             if (Id > 0)
             {
-                var res = await _unitofWork._productRepository.GetById(Id); 
+                var res = await _unitofWork._productRepository.GetProductwithProductImage(Id); 
 
                 
                 return res;

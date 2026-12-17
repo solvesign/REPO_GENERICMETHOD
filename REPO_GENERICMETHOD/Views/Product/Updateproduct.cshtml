@@ -29,16 +29,16 @@
                 <span asp-validation-for="Price" class="text-danger"></span>
             </div>
             <div>
-                
                 <label for="exampleSelect1" class="form-label mt-4"> CategoryName</label>
                 <select class="form-select" asp-for="CategoryId" asp-items="@(ViewData["CategoryNames"] as IEnumerable<SelectListItem>)" id="exampleSelect1">
-                 
                 </select>
             </div>
             <div class="form-group">
-                <label asp-for="ImageUrl" class="control-label"></label>
-                <input asp-for="ImageUrl" class="form-control" />
-                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                <label asp-for="ProductImages" class="control-label"></label>
+                <!-- Fixed: Use correct asp-for property and close the select tag properly -->
+                <select class="form-select" asp-for="ProductImages" asp-items="@(ViewData["ImageName"] as IEnumerable<SelectListItem>)" id="productImagesSelect">
+                </select>
+                <span asp-validation-for="ProductImages" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />

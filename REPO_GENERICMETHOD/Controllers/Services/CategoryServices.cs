@@ -93,7 +93,7 @@ namespace REPO_GENERICMETHOD.Controllers.Services
                 if (res != null)
                 {
                     res.CategoryId = category.CategoryId;
-                    res.Name = category.Name;
+                    res.CategoryName = category.CategoryName;
                     res.Description = category.Description;
 
                     _unitofWork.Save();
