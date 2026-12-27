@@ -17,6 +17,7 @@ namespace REPO_GENERICMETHOD.DAL.IRepositories
         public DbSet<Category> Categories { get; set; }
         public DbSet<Product> Product { get; set; }
         public DbSet<ProductImage> ProductImages { get; set; }
+        public DbSet<REPO_GENERICMETHOD.Models.ShoppingCart> ShoppingCart { get; set; } = default!;
         
 
     };

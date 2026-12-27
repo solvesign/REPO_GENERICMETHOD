@@ -1,4 +1,5 @@
-﻿using REPO_GENERICMETHOD.DAL.IRepositories;
+﻿using REPO_GENERICMETHOD.Controllers.IService;
+using REPO_GENERICMETHOD.DAL.IRepositories;
 
 namespace REPO_GENERICMETHOD.DAL.Iinterfaces
 {
@@ -10,6 +11,7 @@ namespace REPO_GENERICMETHOD.DAL.Iinterfaces
         ICategoryRepository _categoryRepository { get; }
         IProductRepository _productRepository { get; }
         IProductImageRepository _productImageRepository { get; }
+        //IProductServices _productServices { get; }
         int Save();
 
     }

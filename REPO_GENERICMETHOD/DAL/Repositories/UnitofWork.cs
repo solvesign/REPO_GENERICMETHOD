@@ -1,4 +1,5 @@
-﻿using REPO_GENERICMETHOD.DAL.Iinterfaces;
+﻿using REPO_GENERICMETHOD.Controllers.IService;
+using REPO_GENERICMETHOD.DAL.Iinterfaces;
 using REPO_GENERICMETHOD.DAL.IRepositories;
 
 namespace REPO_GENERICMETHOD.DAL.Repositories
@@ -11,7 +12,8 @@ namespace REPO_GENERICMETHOD.DAL.Repositories
         public ICategoryRepository _categoryRepository { get; }
         public IProductRepository _productRepository { get; }
         public IProductImageRepository _productImageRepository { get; }
-        
+        //public IProductServices _productServices { get; }
+
         private readonly ApplicationDbcontext _Dbcontext;
         public UnitofWork(ApplicationDbcontext dbcontext, 
             
@@ -24,6 +26,7 @@ namespace REPO_GENERICMETHOD.DAL.Repositories
             _categoryRepository = categoryRepository;
             _productRepository = productRepository;
             _productImageRepository = imageRepository;
+            //_productServices = productServices;
         }
 
       

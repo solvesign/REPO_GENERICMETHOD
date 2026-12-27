@@ -7,7 +7,7 @@ namespace REPO_GENERICMETHOD.Controllers.IService
 {
     public interface IProductServices
     {
-        Task <IEnumerable<Product>> GetAllproduct();
+        Task <IEnumerable<ProductViewModel>> GetAllproduct();
           bool Deleteproduct(Product product);
         Task <bool> Addproduct(Product product);
 

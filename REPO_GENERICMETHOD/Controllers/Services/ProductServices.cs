@@ -64,10 +64,10 @@ namespace REPO_GENERICMETHOD.Controllers.Services
         }
 
 
-        public async Task<IEnumerable<Product>> GetAllproduct()
+        public async Task<IEnumerable<ProductViewModel>> GetAllproduct()
         {
 
-            var res = await _unitofWork._productRepository.GetAll();
+            var res = await _unitofWork._productRepository.GetAllproduct();
 
             return (res);
         }
@@ -77,9 +77,9 @@ namespace REPO_GENERICMETHOD.Controllers.Services
         {
             if (Id > 0)
             {
-                var res = await _unitofWork._productRepository.GetProductwithProductImage(Id); 
+                var res = await _unitofWork._productRepository.GetProductwithProductImage(Id);
 
-                
+
                 return res;
             }
 

@@ -36,6 +36,7 @@ namespace REPO_GENERICMETHOD.DAL.Repositories
               Tittle = p.Tittle,
               Price = p.Price,
               CategoryName = c.CategoryName
+
           });
 
             return results.ToList();

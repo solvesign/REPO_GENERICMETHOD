@@ -26,11 +26,7 @@ namespace REPO_GENERICMETHOD.Controllers
         private readonly IProductImageRepository _productImageRepository;
 
 
-
-
-
-
-        public ProductController(IProductServices productServices, ICategoryServices categoryServices, IProductImageRepository productImageRepository, IWebHostEnvironment hostingEnvironment, IProductRepository productRepository)
+    public ProductController(IProductServices productServices, ICategoryServices categoryServices, IProductImageRepository productImageRepository, IWebHostEnvironment hostingEnvironment, IProductRepository productRepository)
         {
             _productServices = productServices;
             _categoryServices = categoryServices;
@@ -52,8 +48,8 @@ namespace REPO_GENERICMETHOD.Controllers
             return View(res);
         }
 
-        [HttpGet]
-        //public async Task <JsonResult>  GetallProduct1()
+        //[HttpGet]
+        //public async Task<JsonResult> GetallProduct1()
         //{
         //    JqueryDatatablePara para = new JqueryDatatablePara();
 
@@ -78,12 +74,12 @@ namespace REPO_GENERICMETHOD.Controllers
         //            : res.OrderByDescending(x => x.Name).ToList();
         //        }
         //    }
-        //    else if(para.sortcolumn=="description")
+        //    else if (para.sortcolumn == "description")
         //    {
         //        var result2 = para.sortorder == "asc" ? res.OrderBy(x => x.Description).ToList()
         //            : res.OrderByDescending(x => x.Description).ToList();
         //    }
-        //        return null;
+        //    return null;
 
 
 
@@ -250,7 +246,7 @@ namespace REPO_GENERICMETHOD.Controllers
             
             TempData["Success"] = "Deleted successfully";
 
-            return RedirectToAction("GetAllproduct");`
+            return RedirectToAction("GetAllproduct");
 
         }
 
