@@ -1,8 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.DotNet.Scaffolding.Shared.CodeModifier.CodeChange;
-using Microsoft.VisualStudio.Web.CodeGeneration.Design;
-using NuGet.Protocol;
 using REPO_GENERICMETHOD.DAL.Iinterfaces;
 using REPO_GENERICMETHOD.DTO;
 using System.Diagnostics;

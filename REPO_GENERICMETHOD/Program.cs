@@ -1,10 +1,11 @@
+
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using REPO_GENERICMETHOD.Controllers.IService;
 using REPO_GENERICMETHOD.Controllers.Services;
 using REPO_GENERICMETHOD.DAL.Iinterfaces;
 using REPO_GENERICMETHOD.DAL.IRepositories;
 using REPO_GENERICMETHOD.DAL.Repositories;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +13,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<ApplicationDbcontext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("default")));
+
+builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<ApplicationDbcontext>();
+
+
 
 
 builder.Services.AddScoped<IUnitofWork,  UnitofWork>();
@@ -21,10 +26,8 @@ builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IProductServices, ProductServices>();
 builder.Services.AddScoped<IProductImageRepository, ProductImageRepository>();
 builder.Services.AddScoped<IProductImageServices, ProductImageServices>();
-
-
-
-
+//builder.Services.AddDbContext<REPO_GENERICMETHODIdentityDbContext>(options =>
+//    options.UseSqlServer(builder.Configuration.GetConnectionString("default")));
 var app = builder.Build();
 
 
@@ -41,8 +44,8 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+app.MapRazorPages();
 
-app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",

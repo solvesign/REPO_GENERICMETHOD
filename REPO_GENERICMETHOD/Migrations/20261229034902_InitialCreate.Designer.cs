@@ -11,15 +11,15 @@ using REPO_GENERICMETHOD.DAL.IRepositories;
 namespace REPO_GENERICMETHOD.Migrations
 {
     [DbContext(typeof(ApplicationDbcontext))]
-    [Migration("20261126195232_addingnewtable")]
-    partial class addingnewtable
+    [Migration("20261229034902_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.11")
+                .HasAnnotation("ProductVersion", "8.0.22")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -32,18 +32,18 @@ namespace REPO_GENERICMETHOD.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CategoryId"));
 
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
                     b.HasKey("CategoryId");
 
-                    b.HasIndex("Name")
+                    b.HasIndex("CategoryName")
                         .IsUnique();
 
                     b.ToTable("Categories");
@@ -105,18 +105,57 @@ namespace REPO_GENERICMETHOD.Migrations
                     b.ToTable("ProductImages");
                 });
 
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.ShoppingCart", b =>
+                {
+                    b.Property<int>("ShoppingcartId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ShoppingcartId"));
+
+                    b.Property<double>("Price")
+                        .HasColumnType("float");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("count")
+                        .HasColumnType("int");
+
+                    b.HasKey("ShoppingcartId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ShoppingCart");
+                });
+
             modelBuilder.Entity("REPO_GENERICMETHOD.Models.Product", b =>
                 {
-                    b.HasOne("REPO_GENERICMETHOD.Models.Category", "category")
+                    b.HasOne("REPO_GENERICMETHOD.Models.Category", "Categories")
                         .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("category");
+                    b.Navigation("Categories");
                 });
 
             modelBuilder.Entity("REPO_GENERICMETHOD.Models.ProductImage", b =>
+                {
+                    b.HasOne("REPO_GENERICMETHOD.Models.Product", "Product")
+                        .WithMany("ProductImages")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.ShoppingCart", b =>
                 {
                     b.HasOne("REPO_GENERICMETHOD.Models.Product", "Product")
                         .WithMany()
@@ -125,6 +164,11 @@ namespace REPO_GENERICMETHOD.Migrations
                         .IsRequired();
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("REPO_GENERICMETHOD.Models.Product", b =>
+                {
+                    b.Navigation("ProductImages");
                 });
 #pragma warning restore 612, 618
         }
